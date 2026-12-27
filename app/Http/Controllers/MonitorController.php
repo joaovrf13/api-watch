@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Monitor;
 use Illuminate\Http\Request;
 
 class MonitorController extends Controller
@@ -11,7 +12,9 @@ class MonitorController extends Controller
      */
     public function index()
     {
-        //
+        $monitors = Monitor::all();
+
+        return response()->json($monitors);
     }
 
     /**
@@ -57,8 +60,5 @@ class MonitorController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
-    }
+    public function destroy(string $id) {}
 }
