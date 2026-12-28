@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Monitor;
 use Illuminate\Http\Request;
 
 class MonitorController extends Controller
@@ -11,7 +12,9 @@ class MonitorController extends Controller
      */
     public function index()
     {
-        //
+        $monitors = Monitor::all();
+
+        return response()->json($monitors);
     }
 
     /**
@@ -27,7 +30,14 @@ class MonitorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'api_name' => 'required|string|max:255',
+            'url_api' => 'required|url:http,https|max:255',
+        ]);
+
+        $monitor = Monitor::create($validated);
+
+        return response()->json($monitor, 201);
     }
 
     /**
@@ -35,7 +45,9 @@ class MonitorController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $monitor = Monitor::findOrFail($id);
+
+        return response()->json($monitor);
     }
 
     /**
@@ -51,7 +63,17 @@ class MonitorController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $monitor = Monitor::findOrFail($id);
+
+        $validated = $request->validate([
+            'api_name' => 'sometimes|required|string|max:255',
+            'url_api' => 'sometimes|required|url:http,https|max:255',
+            'is_active' => 'sometimes|boolean',
+        ]);
+
+        $monitor->update($validated);
+
+        return response()->json($monitor, 200);
     }
 
     /**
@@ -59,6 +81,10 @@ class MonitorController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $monitor = Monitor::findOrFail($id);
+
+        $monitor->delete();
+
+        return response()->noContent();
     }
 }
