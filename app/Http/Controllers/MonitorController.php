@@ -30,7 +30,14 @@ class MonitorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validate = $request->validate([
+            'api_name' => 'required|string|max:255',
+            'url_api' => 'required|url:http,https|max:255',
+        ]);
+
+        $monitor = Monitor::create($validate);
+
+        return response()->json($monitor, 201);
     }
 
     /**
