@@ -45,7 +45,13 @@ class MonitorController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $monitor = Monitor::find($id);
+
+        if ($monitor) {
+            $monitor = Monitor::findOrFail($id);
+        }
+
+        return response()->json($monitor);
     }
 
     /**
@@ -61,7 +67,17 @@ class MonitorController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $monitor = Monitor::findOrFail($id);
+
+        $validated = $request->validate([
+            'api_name' => 'sometimes|required|string|max:255',
+            'url_api' => 'sometimes|required|url:http,https|max:255',
+            'is_active' => 'sometimes|boolean',
+        ]);
+
+        $monitor->update($validated);
+
+        return response()->json($monitor, 200);
     }
 
     /**
