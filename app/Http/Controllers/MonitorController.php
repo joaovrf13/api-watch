@@ -30,12 +30,12 @@ class MonitorController extends Controller
      */
     public function store(Request $request)
     {
-        $validate = $request->validate([
+        $validated = $request->validate([
             'api_name' => 'required|string|max:255',
             'url_api' => 'required|url:http,https|max:255',
         ]);
 
-        $monitor = Monitor::create($validate);
+        $monitor = Monitor::create($validated);
 
         return response()->json($monitor, 201);
     }
@@ -45,11 +45,7 @@ class MonitorController extends Controller
      */
     public function show(string $id)
     {
-        $monitor = Monitor::find($id);
-
-        if ($monitor) {
-            $monitor = Monitor::findOrFail($id);
-        }
+        $monitor = Monitor::findOrFail($id);
 
         return response()->json($monitor);
     }
