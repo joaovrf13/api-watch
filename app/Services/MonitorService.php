@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Monitor;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
+
+class MonitorService
+{
+    public function check(Monitor $monitor)
+    {
+        $startTime = microtime(true);
+        $errorMessage = null;
+
+        try {
+
+            $response = Http::get($monitor->url_api);
+
+            $statusCode = $response->status();
+
+            $status = $response->successful() ? 'online' : 'offline'; // funciona como um if e else, ? se a condição for verdadeira : se a condição for falsa
+
+        } catch (ConnectionException $e) {
+            $status = 'offline';
+            $statusCode = null;
+            $errorMessage = $e->getMessage();
+        } finally {
+            $endTime = microtime(true);
+            $responseTime = (int) round(($endTime - $startTime) * 1000);
+        }
+
+    }
+}
