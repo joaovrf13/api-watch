@@ -30,5 +30,13 @@ class MonitorService
             $responseTime = (int) round(($endTime - $startTime) * 1000);
         }
 
+        $monitor->checks()->create([
+            'status' => $status,
+            'status_code' => $statusCode,
+            'response_time' => $responseTime,
+            'error_message' => $errorMessage,
+            'checked_at' => now(),
+        ]);
+
     }
 }
