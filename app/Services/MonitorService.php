@@ -15,7 +15,7 @@ class MonitorService
 
         try {
 
-            $response = Http::get($monitor->url_api);
+            $response = Http::timeout(5)->withoutRedirecting()->get($monitor->url_api);
 
             $statusCode = $response->status();
 
