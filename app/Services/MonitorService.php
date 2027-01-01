@@ -8,8 +8,14 @@ use Illuminate\Support\Facades\Http;
 
 class MonitorService
 {
+    public function __construct(private UrlSafetyService $urlSafetyService) {}
+
     public function check(Monitor $monitor)
     {
+        if (! $this->urlSafetyService->isSafe($monitor->url_api)) {
+            return;
+        }
+
         $startTime = microtime(true);
         $errorMessage = null;
 
@@ -19,7 +25,7 @@ class MonitorService
 
             $statusCode = $response->status();
 
-            $status = $response->successful() ? 'online' : 'offline'; // funciona como um if e else, ? se a condição for verdadeira : se a condição for falsa
+            $status = $response->successful() ? 'online' : 'offline'; // funciona como um if e else, ? se a condição for verdadeira, : se a condição for falsa
 
         } catch (ConnectionException $e) {
             $status = 'offline';
